@@ -1,10 +1,12 @@
 apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
+apply from: "$rootDir/common_apply.gradle"
+
 
 android {
-  compileSdkVersion rootProject.ext.compileSdkVersion
-  buildToolsVersion rootProject.ext.buildToolsVersion
+  compileSdk rootProject.ext.compileSdkVersion
+//  buildToolsVersion rootProject.ext.buildToolsVersion
 
   defaultConfig {
     minSdkVersion rootProject.ext.minSdkVersion
@@ -12,7 +14,7 @@ android {
     versionCode 1
     versionName "1.0"
 
-    testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+//    testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
   }
   buildTypes {
     release {
@@ -27,14 +29,18 @@ android {
     abortOnError false
   }
 
+  android {
+    namespace 'com.lyy.frame'
+  }
+
 }
 
 dependencies {
   api fileTree(dir: 'libs', include: ['*.jar'])
-  androidTestImplementation('androidx.test.espresso:espresso-core:3.1.0', {
-    exclude group: 'com.android.support', module: 'support-annotations'
-  })
-  testImplementation 'junit:junit:4.12'
+//  androidTestImplementation('androidx.test.espresso:espresso-core:3.1.0', {
+//    exclude group: 'com.android.support', module: 'support-annotations'
+//  })
+//  testImplementation 'junit:junit:4.12'
   api "androidx.appcompat:appcompat:${rootProject.ext.XAppcompatVersion}"
   api 'com.google.code.gson:gson:2.8.2'
   api 'io.reactivex:rxandroid:1.2.0'
